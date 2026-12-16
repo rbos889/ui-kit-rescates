@@ -1,5 +1,7 @@
 # Rescate Animal | UI Kit
 
+[Abrir la demostración](https://rbos889.github.io/ui-kit-rescates/)
+
 Biblioteca de componentes visuales reutilizables para un sistema de gestión de rescates de animales. Desarrollada con HTML5 y CSS3 puro, sin frameworks ni dependencias externas. Actividad 5.
 
 ## Estructura
