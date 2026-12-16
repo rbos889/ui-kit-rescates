@@ -291,3 +291,8 @@ a { color: inherit; }
   .site-header { padding: var(--space-3) 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+/* Conserva los límites de las etiquetas en alto contraste. */
+@media (forced-colors: active) {
+  .badge { border: 1px solid CanvasText; }
+}
