@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>
+   Rescates registrados | Rescate Animal
+  </title>
+  <link href="style.css" rel="stylesheet">
+ </head>
+ <body class="app-page">
+  <a class="skip-link" href="#contenido">
+   Saltar al contenido
+  </a>
+  <header class="app-header">
+   <div class="app-wrap app-header-inner">
+    <a class="brand" href="dashboard.html">
+     <span aria-hidden="true" class="brand-mark">
+      ✚
+     </span>
+     <span>
+      Rescate Animal
+      <small>
+       GESTIÓN DE RESCATES
+      </small>
+     </span>
+    </a>
+    <nav aria-label="Navegación principal" class="app-nav">
+     <a href="dashboard.html">
+      Dashboard
+     </a>
+     <a href="reportar.html">
+      Reportar
+     </a>
+     <a aria-current="page" href="rescates.html">
+      Rescates
+     </a>
+    </nav>
+   </div>
+  </header>
+  <main class="app-wrap app-main" id="contenido">
+   <div class="page-heading">
+    <div>
+     <p class="eyebrow">
+      QUITO · RESCATE Y ADOPCIÓN
+     </p>
+     <h1>
+      Rescates registrados
+     </h1>
+     <p>
+      Consulta el estado y la ubicación de cada caso.
+     </p>
+    </div>
+    <a class="btn btn-primary" href="reportar.html">
+     + Reportar un animal
+    </a>
+   </div>
+   <div class="panel registro">
+    <table>
+     <caption>
+      Registro de rescates de animales
+     </caption>
+     <thead>
+      <tr>
+       <th scope="col">
+        Código
+       </th>
+       <th scope="col">
+        Especie
+       </th>
+       <th scope="col">
+        Estado al rescatar
+       </th>
+       <th scope="col">
+        Ubicación
+       </th>
+       <th scope="col">
+        Fecha
+       </th>
+       <th scope="col">
+        Rescatista
+       </th>
+       <th scope="col">
+        Estado del caso
+       </th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr id="caso-1">
+       <th data-label="Código" scope="row">
+        R-001
+       </th>
+       <td data-label="Especie">
+        Perro
+       </td>
+       <td data-label="Estado al rescatar">
+        Herido
+       </td>
+       <td data-label="Ubicación">
+        Av. Maldonado, Quito
+       </td>
+       <td data-label="Fecha">
+        <time datetime="2026-11-02">
+         02/11/2026
+        </time>
+       </td>
+       <td data-label="Rescatista">
+        Carlos Mena
+       </td>
+       <td data-label="Estado del caso">
+        <span class="badge badge-medium">
+         En recuperación
+        </span>
+       </td>
+      </tr>
+      <tr id="caso-2">
+       <th data-label="Código" scope="row">
+        R-002
+       </th>
+       <td data-label="Especie">
+        Gato
+       </td>
+       <td data-label="Estado al rescatar">
+        Abandonado
+       </td>
+       <td data-label="Ubicación">
+        Chilibulo, Quito
+       </td>
+       <td data-label="Fecha">
+        <time datetime="2026-11-05">
+         05/11/2026
+        </time>
+       </td>
+       <td data-label="Rescatista">
+        Ana Lara
+       </td>
+       <td data-label="Estado del caso">
+        <span class="badge badge-low">
+         Disponible para adopción
+        </span>
+       </td>
+      </tr>
+      <tr id="caso-3">
+       <th data-label="Código" scope="row">
+        R-003
+       </th>
+       <td data-label="Especie">
+        Perro
+       </td>
+       <td data-label="Estado al rescatar">
+        Maltrato
+       </td>
+       <td data-label="Ubicación">
+        Sector La Magdalena, Quito
+       </td>
+       <td data-label="Fecha">
+        <time datetime="2026-11-08">
+         08/11/2026
+        </time>
+       </td>
+       <td data-label="Rescatista">
+        Carlos Mena
+       </td>
+       <td data-label="Estado del caso">
+        <span class="badge badge-neutral">
+         En evaluación veterinaria
+        </span>
+       </td>
+      </tr>
+      <tr id="caso-4">
+       <th data-label="Código" scope="row">
+        R-004
+       </th>
+       <td data-label="Especie">
+        Ave
+       </td>
+       <td data-label="Estado al rescatar">
+        Herido
+       </td>
+       <td data-label="Ubicación">
+        Parque La Carolina, Quito
+       </td>
+       <td data-label="Fecha">
+        <time datetime="2026-11-10">
+         10/11/2026
+        </time>
+       </td>
+       <td data-label="Rescatista">
+        Lucía Vera
+       </td>
+       <td data-label="Estado del caso">
+        <span class="badge badge-low">
+         Adoptado
+        </span>
+       </td>
+      </tr>
+     </tbody>
+     <tfoot>
+      <tr>
+       <th colspan="6" scope="row">
+        Total de rescates registrados
+       </th>
+       <td>
+        4
+       </td>
+      </tr>
+     </tfoot>
+    </table>
+   </div>
+   <details class="panel">
+    <summary>
+     Estados posibles de un caso
+    </summary>
+    <ul>
+     <li>
+      Reportado
+     </li>
+     <li>
+      En evaluación veterinaria
+     </li>
+     <li>
+      En recuperación
+     </li>
+     <li>
+      Disponible para adopción
+     </li>
+     <li>
+      Adoptado
+     </li>
+    </ul>
+   </details>
+  </main>
+  <footer class="site-footer">
+   <div class="app-wrap">
+    Rescate Animal · Actividad 6 ·
+    <a href="index.html">
+     UI Kit
+    </a>
+   </div>
+  </footer>
+ </body>
+</html>

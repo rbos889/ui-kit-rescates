@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>
+   Reportar un animal | Rescate Animal
+  </title>
+  <link href="style.css" rel="stylesheet">
+ </head>
+ <body class="app-page">
+  <a class="skip-link" href="#contenido">
+   Saltar al contenido
+  </a>
+  <header class="app-header">
+   <div class="app-wrap app-header-inner">
+    <a class="brand" href="dashboard.html">
+     <span aria-hidden="true" class="brand-mark">
+      ✚
+     </span>
+     <span>
+      Rescate Animal
+      <small>
+       GESTIÓN DE RESCATES
+      </small>
+     </span>
+    </a>
+    <nav aria-label="Navegación principal" class="app-nav">
+     <a href="dashboard.html">
+      Dashboard
+     </a>
+     <a aria-current="page" href="reportar.html">
+      Reportar
+     </a>
+     <a href="rescates.html">
+      Rescates
+     </a>
+    </nav>
+   </div>
+  </header>
+  <main class="app-wrap app-main" id="contenido">
+   <div class="page-heading">
+    <div>
+     <p class="eyebrow">
+      QUITO · RESCATE Y ADOPCIÓN
+     </p>
+     <h1>
+      Reportar un animal
+     </h1>
+     <p>
+      Campos obligatorios (*). Usa datos ficticios. La práctica no guarda ni envía información.
+     </p>
+    </div>
+   </div>
+   <form method="post" enctype="multipart/form-data">
+    <fieldset class="panel form-grid">
+     <legend>
+      Datos de quien reporta
+     </legend>
+     <p class="form-group">
+      <label for="nombre-reportante">
+       Nombre completo (*)
+      </label>
+      <input autocomplete="name" class="form-control" id="nombre-reportante" maxlength="80" minlength="3" name="nombre_reportante" required="" type="text">
+     </p>
+     <p class="form-group">
+      <label for="cedula">
+       Cédula (*)
+      </label>
+      <input class="form-control" id="cedula" inputmode="numeric" maxlength="10" name="cedula" pattern="[0-9]{10}" required="" title="Ingresa 10 dígitos numéricos" type="text">
+     </p>
+     <p class="form-group">
+      <label for="correo">
+       Correo electrónico (*)
+      </label>
+      <input autocomplete="email" class="form-control" id="correo" name="correo" required="" type="email">
+     </p>
+     <p class="form-group">
+      <label for="telefono">
+       Teléfono de contacto
+      </label>
+      <input autocomplete="tel" class="form-control" id="telefono" name="telefono" pattern="[0-9]{7,10}" title="Ingresa entre 7 y 10 dígitos" type="tel">
+     </p>
+    </fieldset>
+    <fieldset class="panel form-grid">
+     <legend>
+      Datos del animal
+     </legend>
+     <p class="form-group">
+      <label for="especie">
+       Especie (*)
+      </label>
+      <select class="form-control" id="especie" name="especie" required="">
+       <option value="">
+        Selecciona una opción
+       </option>
+       <option value="perro">
+        Perro
+       </option>
+       <option value="gato">
+        Gato
+       </option>
+       <option value="ave">
+        Ave
+       </option>
+       <option value="otro">
+        Otro
+       </option>
+      </select>
+     </p>
+     <p class="form-group">
+      <label for="tamano">
+       Tamaño aproximado (*)
+      </label>
+      <select class="form-control" id="tamano" name="tamano" required="">
+       <option value="">
+        Selecciona una opción
+       </option>
+       <option value="pequeno">
+        Pequeño
+       </option>
+       <option value="mediano">
+        Mediano
+       </option>
+       <option value="grande">
+        Grande
+       </option>
+      </select>
+     </p>
+     <fieldset>
+      <legend>
+       Estado del animal (*)
+      </legend>
+      <p>
+       <input id="estado-herido" name="estado" required="" type="radio" value="herido">
+       <label for="estado-herido">
+        Herido
+       </label>
+      </p>
+      <p>
+       <input id="estado-abandonado" name="estado" type="radio" value="abandonado">
+       <label for="estado-abandonado">
+        Abandonado
+       </label>
+      </p>
+      <p>
+       <input id="estado-maltrato" name="estado" type="radio" value="maltrato">
+       <label for="estado-maltrato">
+        Víctima de maltrato
+       </label>
+      </p>
+      <p>
+       <input id="estado-perdido" name="estado" type="radio" value="perdido">
+       <label for="estado-perdido">
+        Perdido
+       </label>
+      </p>
+     </fieldset>
+     <fieldset>
+      <legend>
+       Condiciones observadas
+      </legend>
+      <p>
+       <input id="cond-heridas" name="condiciones" type="checkbox" value="heridas visibles">
+       <label for="cond-heridas">
+        Heridas visibles
+       </label>
+      </p>
+      <p>
+       <input id="cond-desnutricion" name="condiciones" type="checkbox" value="desnutricion">
+       <label for="cond-desnutricion">
+        Desnutrición
+       </label>
+      </p>
+      <p>
+       <input id="cond-agresivo" name="condiciones" type="checkbox" value="agresivo">
+       <label for="cond-agresivo">
+        Comportamiento agresivo
+       </label>
+      </p>
+     </fieldset>
+     <p class="form-group full-field">
+      <label for="foto">
+       Fotografía del animal
+      </label>
+      <input accept="image/*" class="form-control" id="foto" name="foto" type="file">
+     </p>
+    </fieldset>
+    <fieldset class="panel form-grid">
+     <legend>
+      Ubicación y detalles
+     </legend>
+     <p class="form-group">
+      <label for="direccion">
+       Dirección o referencia del lugar (*)
+      </label>
+      <input class="form-control" id="direccion" maxlength="150" minlength="5" name="direccion" required="" type="text">
+     </p>
+     <p class="form-group">
+      <label for="fecha">
+       Fecha del avistamiento (*)
+      </label>
+      <input class="form-control" id="fecha" name="fecha" required="" type="date">
+     </p>
+     <p class="form-group full-field">
+      <label for="descripcion">
+       Descripción de la situación (*)
+      </label>
+      <textarea class="form-control" cols="40" id="descripcion" maxlength="500" minlength="10" name="descripcion" required="" rows="5"></textarea>
+     </p>
+    </fieldset>
+    <p>
+     <input id="acepto" name="acepto" required="" type="checkbox">
+     <label for="acepto">
+      Declaro que la información proporcionada es verdadera (*)
+     </label>
+    </p>
+    <p class="button-group">
+     <button class="btn btn-primary" type="submit">
+      Validar reporte
+     </button>
+     <button class="btn btn-secondary" type="reset">
+      Limpiar formulario
+     </button>
+    </p>
+   </form>
+   <p class="form-message" role="status">
+   </p>
+   <script src="reporte.js">
+   </script>
+  </main>
+  <footer class="site-footer">
+   <div class="app-wrap">
+    Rescate Animal · Actividad 6 ·
+    <a href="index.html">
+     UI Kit
+    </a>
+   </div>
+  </footer>
+ </body>
+</html>
