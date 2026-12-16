@@ -1,0 +1,293 @@
+/* 1. Design System: variables globales de color, tipografía y espaciado. */
+:root {
+  --color-primary: #14665e;
+  --color-secondary: #475569;
+  --color-success: #166534;
+  --color-error: #b42318;
+  --color-warning: #92400e;
+  --color-primary-hover: #0d4d47;
+  --color-secondary-hover: #334155;
+  --color-error-hover: #8e1b12;
+  --color-bg: #f2f6f5;
+  --color-surface: #ffffff;
+  --color-text: #172e2b;
+  --color-muted: #475569;
+  --color-border: #627571;
+  --color-line: #dce6e3;
+  --color-focus: #075985;
+  --font-base: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --radius: 12px;
+  --shadow: 0 4px 16px rgba(23, 46, 43, 0.08);
+}
+
+/* 2. Modelo de cajas y estilos base. */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.25; }
+button, input, select { font: inherit; }
+a { color: inherit; }
+.container { width: min(1100px, 92%); margin-inline: auto; }
+:where(a, button, input, select):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  background: white;
+  color: var(--color-primary);
+}
+.skip-link:focus { top: 1rem; }
+
+/* 3. Estructura general de la página de demostración. */
+.site-header {
+  background: var(--color-primary);
+  color: white;
+  padding: 2.25rem 0;
+}
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.site-header h1 { font-size: clamp(1.65rem, 4vw, 2.4rem); margin-block: 0.4rem; }
+.header-label {
+  font-size: 0.5em;
+  font-weight: 650;
+  background: #ffffff;
+  color: var(--color-primary);
+  border-radius: 6px;
+  padding: 0.2em 0.5em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.eyebrow, .section-index { font-size: 0.75rem; font-weight: 750; letter-spacing: 0.08em; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+.site-header nav > a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  padding: 0.35rem 0;
+}
+.site-header nav > a:hover { text-decoration: none; }
+.site-header a:focus-visible { outline-color: white; }
+.main-content {
+  padding-block: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+}
+.intro { padding: 0.25rem 0; }
+.intro .eyebrow, .section-index { color: var(--color-primary); }
+.intro h2 { font-size: 2rem; margin-block: 0.5rem; }
+.intro > p:last-of-type, .panel > p:not(.section-index) { color: var(--color-muted); }
+.palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: var(--space-3) 0 0;
+}
+.palette > li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+.palette small { color: var(--color-muted); }
+.swatch { display: block; height: 36px; border-radius: 6px; }
+.swatch-primary { background: var(--color-primary); }
+.swatch-secondary { background: var(--color-secondary); }
+.swatch-success { background: var(--color-success); }
+.swatch-danger { background: var(--color-error); }
+.swatch-warning { background: var(--color-warning); }
+.panel {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 1rem;
+}
+.panel > h2 { margin-block: 0.3rem 0.5rem; font-size: 1.5rem; }
+.component-note { font-size: 0.85rem; margin-top: var(--space-2); }
+
+/* 4. Botones: clase base compartida y tres variantes. */
+.button-group, .badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: var(--space-3);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.7rem 1.15rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  color: white;
+  font-weight: 650;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+.btn-primary { background: var(--color-primary); }
+.btn-secondary { background: var(--color-secondary); }
+.btn-danger { background: var(--color-error); }
+.btn-primary:hover { background: var(--color-primary-hover); }
+.btn-secondary:hover { background: var(--color-secondary-hover); }
+.btn-danger:hover { background: var(--color-error-hover); }
+.btn:focus { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.btn:active { transform: translateY(1px); }
+
+/* 5. Formularios: input y select comparten dimensiones y estados. */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.form-group > label { font-weight: 650; }
+.form-control:is(input, select) {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: white;
+  color: var(--color-text);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.form-control::placeholder { color: var(--color-muted); opacity: 1; }
+.form-control:hover { border-color: var(--color-primary); }
+.form-control:focus {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(20, 102, 94, 0.13);
+}
+.help-text { color: var(--color-muted); font-size: 0.82rem; }
+
+/* 6. Cards: contenido, sombra, bordes y distribución adaptable. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.animal-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+.animal-card:focus-within { border-color: var(--color-primary); }
+.card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+.animal-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #e7f3ef;
+  font-size: 1.6rem;
+}
+.case-id {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.animal-card h3 { font-size: 1.35rem; }
+.animal-card > p:not(.case-id) { color: var(--color-muted); }
+.card-details {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  border-top: 1px solid var(--color-line);
+}
+.card-details > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  padding-top: 0.5rem;
+}
+.card-details dt { color: var(--color-muted); }
+.card-details dd { margin: 0; font-weight: 650; }
+.card-action { width: 100%; margin-top: auto; }
+
+/* 7. Badges: texto y color para comunicar prioridad o estado. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 750;
+  line-height: 1.5;
+}
+.badge::before {
+  content: "";
+  width: 0.48rem;
+  height: 0.48rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+.badge-high { color: var(--color-error); background: #fde8e7; }
+.badge-medium { color: var(--color-warning); background: #fef0d2; }
+.badge-low { color: var(--color-success); background: #dcfce7; }
+.badge-neutral { color: var(--color-secondary); background: #e2e8f0; }
+.site-footer {
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-line);
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* 8. Diseño responsive y preferencia de movimiento reducido. */
+@media (max-width: 850px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .form-grid, .card-grid { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding: var(--space-2); }
+  .button-group .btn { width: 100%; }
+  .site-header { padding: var(--space-3) 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
