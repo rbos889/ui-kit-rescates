@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Biblioteca de componentes CSS para un sistema de gestión de rescates de animales.">
+  <title>Rescate Animal | UI Kit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-content">
+      <div>
+        <p class="eyebrow">SISTEMA DE GESTIÓN DE RESCATES</p>
+        <h1>Rescate Animal <span class="header-label">UI Kit</span></h1>
+        <p>Componentes reutilizables, accesibles y consistentes.</p>
+      </div>
+      <nav aria-label="Componentes">
+        <a href="#botones">Botones</a>
+        <a href="#formularios">Formularios</a>
+        <a href="#tarjetas">Tarjetas</a>
+        <a href="#alertas">Alertas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="container main-content">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">BIBLIOTECA DE INTERFAZ</p>
+      <h2 id="intro-title">Design System</h2>
+      <p>Una línea gráfica para registrar, consultar y clasificar casos de rescate animal. Esta página presenta ejemplos visuales de los componentes.</p>
+      <ul class="palette" aria-label="Paleta de colores corporativa">
+        <li><span class="swatch swatch-primary"></span><strong>Primario</strong><small>#14665E</small></li>
+        <li><span class="swatch swatch-secondary"></span><strong>Secundario</strong><small>#475569</small></li>
+        <li><span class="swatch swatch-success"></span><strong>Éxito</strong><small>#166534</small></li>
+        <li><span class="swatch swatch-danger"></span><strong>Error</strong><small>#B42318</small></li>
+        <li><span class="swatch swatch-warning"></span><strong>Advertencia</strong><small>#92400E</small></li>
+      </ul>
+    </section>
+
+    <!-- La clase btn define el tamaño y la variante indica la acción. -->
+    <section id="botones" class="panel" aria-labelledby="botones-title">
+      <p class="section-index">01 / ACCIONES</p>
+      <h2 id="botones-title">Botones</h2>
+      <p>Variantes de acción con estados de interacción mediante ratón y teclado.</p>
+      <div class="button-group">
+        <button type="button" class="btn btn-primary">Registrar rescate</button>
+        <button type="button" class="btn btn-secondary">Ver detalles</button>
+        <button type="button" class="btn btn-danger">Eliminar caso</button>
+      </div>
+      <p class="component-note">Componentes de demostración: los botones no ejecutan operaciones reales.</p>
+    </section>
+
+    <!-- Cada label apunta al id de su control. -->
+    <section id="formularios" class="panel" aria-labelledby="formularios-title">
+      <p class="section-index">02 / ENTRADA DE DATOS</p>
+      <h2 id="formularios-title">Formularios</h2>
+      <p>Campos con etiquetas visibles, bordes y un indicador de foco.</p>
+      <form class="form-grid" aria-label="Ejemplo de registro de rescate">
+        <div class="form-group">
+          <label for="nombre">Nombre del animal</label>
+          <input class="form-control" id="nombre" name="nombre" type="text" placeholder="Ej. Luna" aria-describedby="nombre-ayuda">
+          <small id="nombre-ayuda" class="help-text">Escribe el nombre o una identificación temporal.</small>
+        </div>
+        <div class="form-group">
+          <label for="especie">Especie</label>
+          <select class="form-control" id="especie" name="especie">
+            <option value="">Selecciona una especie</option>
+            <option value="perro">Perro</option>
+            <option value="gato">Gato</option>
+            <option value="otra">Otra</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ubicacion">Ubicación del rescate</label>
+          <input class="form-control" id="ubicacion" name="ubicacion" type="text" placeholder="Ej. Parque central">
+        </div>
+        <div class="form-group">
+          <label for="urgencia">Nivel de urgencia</label>
+          <select class="form-control" id="urgencia" name="urgencia">
+            <option value="">Selecciona la urgencia</option>
+            <option value="alta">Alta</option>
+            <option value="media">Media</option>
+            <option value="baja">Baja</option>
+          </select>
+        </div>
+      </form>
+    </section>
+
+    <!-- Cada caso es un artículo independiente. -->
+    <section id="tarjetas" class="panel" aria-labelledby="tarjetas-title">
+      <p class="section-index">03 / INFORMACIÓN</p>
+      <h2 id="tarjetas-title">Tarjetas de rescate</h2>
+      <p>Ejemplos ficticios de animales organizados en tarjetas reutilizables.</p>
+      <div class="card-grid">
+        <article class="animal-card">
+          <div class="card-top">
+            <span class="animal-icon" aria-hidden="true">🐕</span>
+            <span class="badge badge-high">Urgencia alta</span>
+          </div>
+          <p class="case-id">CASO #001</p>
+          <h3>Max</h3>
+          <p>Perro adulto que requiere atención veterinaria.</p>
+          <dl class="card-details">
+            <div><dt>Ubicación</dt><dd>Sector norte</dd></div>
+            <div><dt>Estado</dt><dd>Pendiente</dd></div>
+          </dl>
+          <button type="button" class="btn btn-primary card-action">Ver caso de Max</button>
+        </article>
+        <article class="animal-card">
+          <div class="card-top">
+            <span class="animal-icon" aria-hidden="true">🐈</span>
+            <span class="badge badge-medium">Urgencia media</span>
+          </div>
+          <p class="case-id">CASO #002</p>
+          <h3>Luna</h3>
+          <p>Gata joven en observación y recuperación.</p>
+          <dl class="card-details">
+            <div><dt>Ubicación</dt><dd>Sector centro</dd></div>
+            <div><dt>Estado</dt><dd>En atención</dd></div>
+          </dl>
+          <button type="button" class="btn btn-primary card-action">Ver caso de Luna</button>
+        </article>
+        <article class="animal-card">
+          <div class="card-top">
+            <span class="animal-icon" aria-hidden="true">🐕</span>
+            <span class="badge badge-low">Urgencia baja</span>
+          </div>
+          <p class="case-id">CASO #003</p>
+          <h3>Toby</h3>
+          <p>Perro recuperado y disponible para adopción.</p>
+          <dl class="card-details">
+            <div><dt>Ubicación</dt><dd>Refugio animal</dd></div>
+            <div><dt>Estado</dt><dd>Rescatado</dd></div>
+          </dl>
+          <button type="button" class="btn btn-primary card-action">Ver caso de Toby</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- El texto conserva el significado sin depender del color. -->
+    <section id="alertas" class="panel" aria-labelledby="alertas-title">
+      <p class="section-index">04 / ESTADOS</p>
+      <h2 id="alertas-title">Alertas y etiquetas</h2>
+      <p>El color y el texto identifican el nivel de prioridad sin depender únicamente del color.</p>
+      <div class="badge-group">
+        <span class="badge badge-high">Alta</span>
+        <span class="badge badge-medium">Media</span>
+        <span class="badge badge-low">Baja</span>
+        <span class="badge badge-neutral">Pendiente</span>
+        <span class="badge badge-low">Rescatado</span>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">Rescate Animal · UI Kit desarrollado con HTML5 y CSS3 puro · Actividad 5</div></footer>
+</body>
+</html>
